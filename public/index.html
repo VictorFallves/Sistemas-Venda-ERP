@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Distribuidora ERP - Sistema de Controle e Gestão</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Material Design Icons -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+  <!-- Custom Styling -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="dark-mode">
+
+  <!-- Notification Banner -->
+  <div id="notification-banner" class="notification hidden">
+    <span class="material-symbols-rounded id-icon">info</span>
+    <span id="notification-message">Mensagem padrão.</span>
+    <button onclick="closeNotification()" class="close-btn">&times;</button>
+  </div>
+
+  <!-- LOGIN VIEW -->
+  <div id="login-container" class="login-wrapper">
+    <div class="login-card">
+      <div class="login-header">
+        <div class="logo-icon-large">
+          <span class="material-symbols-rounded">local_shipping</span>
+        </div>
+        <h1>Distribuidora ERP</h1>
+        <p>Acesse o painel integrado de gestão</p>
+      </div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="login-username">Nome de Usuário</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded">person</span>
+            <input type="text" id="login-username" required placeholder="Ex: admin">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="login-password">Senha de Acesso</label>
+          <div class="input-wrapper">
+            <span class="material-symbols-rounded">lock</span>
+            <input type="password" id="login-password" required placeholder="Ex: admin">
+          </div>
+        </div>
+
+        <button type="submit" class="btn-primary w-100">
+          Entrar no Sistema
+          <span class="material-symbols-rounded">login</span>
+        </button>
+      </form>
+
+      <div class="login-seed-helper">
+        <h3>Acesso Rápido (Perfis de Teste):</h3>
+        <div class="seed-badges">
+          <button onclick="fillLogin('admin', 'admin')" class="seed-badge admin" type="button">Admin</button>
+          <button onclick="fillLogin('vendedor', 'vendedor')" class="seed-badge sales" type="button">Vendas</button>
+          <button onclick="fillLogin('estoquista', 'estoquista')" class="seed-badge stock" type="button">Estoque</button>
+          <button onclick="fillLogin('financeiro', 'financeiro')" class="seed-badge finance" type="button">Financeiro</button>
+        </div>
+        <p class="seed-note">Senha é o mesmo que o usuário.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN APP WORKSPACE -->
+  <div id="app-container" class="app-wrapper hidden">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <span class="material-symbols-rounded logo-icon">local_shipping</span>
+        <h2>DistriFood ERP</h2>
+      </div>
+
+      <!-- User Profile Summary in Sidebar -->
+      <div class="user-profile-badge">
+        <div class="profile-avatar" id="sidebar-user-avatar">AD</div>
+        <div class="profile-info">
+          <h4 id="sidebar-username">Administrador</h4>
+          <span id="sidebar-user-role" class="badge badge-admin">Admin</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-menu">
+        <a href="#dashboard" class="menu-item active" data-page="dashboard" onclick="navigateTo('dashboard')">
+          <span class="material-symbols-rounded">dashboard</span>
+          Dashboard
+        </a>
+        <a href="#clientes" class="menu-item" data-page="clientes" onclick="navigateTo('clientes')">
+          <span class="material-symbols-rounded">groups</span>
+          Clientes
+        </a>
+        <a href="#produtos" class="menu-item" data-page="produtos" onclick="navigateTo('produtos')">
+          <span class="material-symbols-rounded">inventory_2</span>
+          Produtos
+        </a>
+        <a href="#lotes" class="menu-item" data-page="lotes" onclick="navigateTo('lotes')">
+          <span class="material-symbols-rounded">qr_code_2</span>
+          Lotes & Validades
+        </a>
+        <a href="#pedidos" class="menu-item" data-page="pedidos" onclick="navigateTo('pedidos')">
+          <span class="material-symbols-rounded">shopping_cart</span>
+          Pedidos & Vendas
+        </a>
+        <a href="#financeiro" class="menu-item" data-page="financeiro" onclick="navigateTo('financeiro')">
+          <span class="material-symbols-rounded">payments</span>
+          Financeiro
+        </a>
+        <a href="#devolucoes" class="menu-item" data-page="devolucoes" onclick="navigateTo('devolucoes')">
+          <span class="material-symbols-rounded">keyboard_return</span>
+          Devoluções
+        </a>
+        <a href="#relatorios" class="menu-item" data-page="relatorios" onclick="navigateTo('relatorios')">
+          <span class="material-symbols-rounded">monitoring</span>
+          Relatórios
+        </a>
+        <a href="#auditoria" class="menu-item" data-page="auditoria" onclick="navigateTo('auditoria')">
+          <span class="material-symbols-rounded">security</span>
+          Auditoria
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button onclick="handleLogout()" class="btn-logout">
+          <span class="material-symbols-rounded">logout</span>
+          Sair do Sistema
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Workspace -->
+    <main class="content-area">
+      <header class="content-header">
+        <div class="header-left">
+          <h1 id="page-title">Dashboard</h1>
+          <p id="page-subtitle">Visão geral do sistema de distribuição</p>
+        </div>
+        <div class="header-right">
+          <!-- Quick Alarm Widget for Batches Expiring in <= 30 days -->
+          <div class="quick-alert-widget hidden" id="quick-expiry-alerts" onclick="navigateTo('lotes')">
+            <span class="material-symbols-rounded icon-spin">warning</span>
+            <span id="quick-alert-count">0 Lotes Vencidos/Próximos</span>
+          </div>
+          <div class="current-date-badge">
+            <span class="material-symbols-rounded">calendar_today</span>
+            <span id="current-date-str">03/06/2026</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- DYNAMIC CONTENT CONTAINER -->
+      <div id="main-content" class="main-content-scroll">
+        <!-- Dashboard / Dynamic views will be loaded here -->
+      </div>
+    </main>
+  </div>
+
+  <!-- COMMON FORMS MODAL WRAPPER -->
+  <div id="modal-container" class="modal-overlay hidden" onclick="closeModalOnOverlay(event)">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Título do Modal</h3>
+        <button onclick="closeModal()" class="close-modal-btn">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Render form fields dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- JS Implementation -->
+  <script src="app.js"></script>
+</body>
+</html>
